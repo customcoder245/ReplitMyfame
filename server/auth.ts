@@ -1,18 +1,27 @@
 // Authentication system for ads functionality
 // Reference: javascript_auth_all_persistance integration
 
-import * as passport from "passport";
+import passport from "passport";
 import { Strategy as LocalStrategy } from "passport-local";
 import { Express } from "express";
-import * as session from "express-session";
+import session from "express-session";
 import { scrypt, randomBytes, timingSafeEqual } from "crypto";
 import { promisify } from "util";
 import { storage } from "./storage";
-import { User as SelectUser } from "@shared/schema";
+import { User as SelectUser } from "../shared/schema";
 
 declare global {
   namespace Express {
-    interface User extends SelectUser {}
+    interface User {
+      id: number;
+      username: string;
+      email: string;
+      password: string;
+      createdAt: Date;
+      updatedAt: Date;
+      isTrusted: boolean;
+      isAdmin: boolean;
+    }
   }
 }
 

@@ -7,6 +7,10 @@ integrations = ["javascript_auth_all_persistance:1.0.0", "javascript_database:1.
 channel = "stable-25_05"
 
 [[ports]]
+localPort = 3001
+externalPort = 3001
+
+[[ports]]
 localPort = 5000
 externalPort = 80
 
@@ -20,15 +24,15 @@ author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "workflow.run"
-args = "Server"
+args = "FullStack"
 
 [[workflows.workflow]]
-name = "Server"
+name = "FullStack"
 author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "npm run web"
+args = "npm run dev"
 waitForPort = 5000
 
 [workflows.workflow.metadata]

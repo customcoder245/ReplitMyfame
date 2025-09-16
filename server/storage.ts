@@ -1,14 +1,10 @@
 // Storage implementation for ads system
 // Reference: javascript_auth_all_persistance integration and javascript_database integration
 
-import { users, ads, categories, type User, type InsertUser, type Ad, type InsertAd, type Category, type InsertCategory, type AdWithDetails } from "@shared/schema";
+import { users, ads, categories, type User, type InsertUser, type Ad, type InsertAd, type Category, type InsertCategory, type AdWithDetails } from "../shared/schema";
 import { db } from "./db";
 import { eq, desc, and, sql } from "drizzle-orm";
 import session from "express-session";
-import connectPg from "connect-pg-simple";
-import { pool } from "./db";
-
-const PostgresSessionStore = connectPg(session);
 
 export interface IStorage {
   // User management (for authentication)
@@ -35,17 +31,15 @@ export interface IStorage {
   expireOldAds(): Promise<void>;
 
   // Session store for authentication
-  sessionStore: session.SessionStore;
+  sessionStore: session.Store;
 }
 
 export class DatabaseStorage implements IStorage {
-  public sessionStore: session.SessionStore;
+  public sessionStore: session.Store;
 
   constructor() {
-    this.sessionStore = new PostgresSessionStore({ 
-      pool, 
-      createTableIfMissing: true 
-    });
+    // Use MemoryStore for development - sufficient for testing
+    this.sessionStore = new session.MemoryStore();
   }
 
   // User management methods

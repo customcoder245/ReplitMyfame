@@ -68,8 +68,9 @@ export function registerRoutes(app: Express): Server {
       }
 
       // Only show approved ads to non-owners/non-admins
+      const currentUser = req.user as Express.User | undefined;
       if (ad.status !== "approved" && (!req.isAuthenticated() || 
-          (req.user!.id !== ad.userId && !req.user!.isAdmin))) {
+          (currentUser!.id !== ad.userId && !currentUser!.isAdmin))) {
         return res.status(404).json({ error: "Ad not found" });
       }
 
@@ -99,7 +100,8 @@ export function registerRoutes(app: Express): Server {
       }
 
       // Create ad with pending status (or approved if user is trusted)
-      const status = req.user!.isTrusted ? "approved" : "pending";
+      const currentUser = req.user as Express.User;
+      const status = currentUser.isTrusted ? "approved" : "pending";
       
       const ad = await storage.createAd({
         title,
@@ -107,9 +109,10 @@ export function registerRoutes(app: Express): Server {
         price,
         contactInfo,
         categoryId,
-        userId: req.user!.id,
+        userId: currentUser.id,
         mediaUrls: mediaUrls ? JSON.stringify(mediaUrls) : null,
         status,
+        expiresAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), // 30 days from now
       });
 
       res.status(201).json(ad);
@@ -122,7 +125,8 @@ export function registerRoutes(app: Express): Server {
   // Get user's own ads
   app.get("/api/my-ads", isAuthenticated, async (req, res) => {
     try {
-      const ads = await storage.getAdsByUser(req.user!.id);
+      const currentUser = req.user as Express.User;
+      const ads = await storage.getAdsByUser(currentUser.id);
       res.json(ads);
     } catch (error) {
       console.error("Error fetching user ads:", error);
@@ -255,10 +259,12 @@ export function registerRoutes(app: Express): Server {
   });
 
   // Serve uploaded files (with ACL check for private files)
-  app.get("/objects/:objectPath(*)", async (req, res) => {
+  app.get(/^\/objects\/(.+)$/, async (req, res) => {
     try {
       const objectStorageService = new ObjectStorageService();
-      const objectFile = await objectStorageService.getObjectEntityFile(req.path);
+      const suffix = req.params[0] as string; // the captured rest-of-path
+      const objectPath = `/objects/${suffix}`;
+      const objectFile = await objectStorageService.getObjectEntityFile(objectPath);
       
       // Check if user can access this file
       const userId = req.isAuthenticated() ? req.user!.id.toString() : undefined;
@@ -307,9 +313,9 @@ export function registerRoutes(app: Express): Server {
   });
 
   // Serve public assets
-  app.get("/public-objects/:filePath(*)", async (req, res) => {
+  app.get(/^\/public-objects\/(.+)$/, async (req, res) => {
     try {
-      const filePath = req.params.filePath;
+      const filePath = req.params[0] as string;
       const objectStorageService = new ObjectStorageService();
       const file = await objectStorageService.searchPublicObject(filePath);
       
