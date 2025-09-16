@@ -101,7 +101,7 @@ const AdCreationForm: React.FC<AdCreationFormProps> = ({ onAdCreated, onCancel }
         mediaUrls: mediaUrls.length > 0 ? mediaUrls : null,
       };
 
-      const response = await fetch('/api/ads', {
+      const response = await fetch('http://localhost:3001/api/ads', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

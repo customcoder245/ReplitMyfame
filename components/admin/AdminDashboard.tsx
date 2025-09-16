@@ -22,7 +22,7 @@ export default function AdminDashboard() {
 
   const fetchPendingAds = async () => {
     try {
-      const response = await fetch('/api/admin/ads/pending', {
+      const response = await fetch('http://localhost:3001/api/admin/ads/pending', {
         credentials: 'include',
       });
       
@@ -44,7 +44,7 @@ export default function AdminDashboard() {
 
   const handleApprove = async (adId: number) => {
     try {
-      const response = await fetch(`/api/admin/ads/${adId}/approve`, {
+      const response = await fetch(`http://localhost:3001/api/admin/ads/${adId}/approve`, {
         method: 'POST',
         credentials: 'include',
       });
@@ -63,7 +63,7 @@ export default function AdminDashboard() {
 
   const handleReject = async (adId: number) => {
     try {
-      const response = await fetch(`/api/admin/ads/${adId}/reject`, {
+      const response = await fetch(`http://localhost:3001/api/admin/ads/${adId}/reject`, {
         method: 'POST',
         credentials: 'include',
       });

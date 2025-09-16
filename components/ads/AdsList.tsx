@@ -64,7 +64,7 @@ const AdsList: React.FC<AdsListProps> = ({ onAdPress, showUserAds = false }) => 
 
   const loadCategories = async () => {
     try {
-      const response = await fetch('/api/categories');
+      const response = await fetch('http://localhost:3001/api/categories');
       if (response.ok) {
         const categoriesData = await response.json();
         setCategories([{ id: 0, name: 'All Categories' }, ...categoriesData]);
@@ -77,7 +77,7 @@ const AdsList: React.FC<AdsListProps> = ({ onAdPress, showUserAds = false }) => 
   const loadAds = async () => {
     setLoading(true);
     try {
-      let url = showUserAds ? '/api/my-ads' : '/api/ads';
+      let url = showUserAds ? 'http://localhost:3001/api/my-ads' : 'http://localhost:3001/api/ads';
       if (!showUserAds && selectedCategoryId && selectedCategoryId > 0) {
         url += `?categoryId=${selectedCategoryId}`;
       }

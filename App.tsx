@@ -16,7 +16,7 @@ export default function App() {
 
   const checkAuthStatus = async () => {
     try {
-      const response = await fetch('/api/user', {
+      const response = await fetch('http://localhost:3001/api/user', {
         credentials: 'include',
       });
       
@@ -37,7 +37,7 @@ export default function App() {
 
   const handleLogout = async () => {
     try {
-      await fetch('/api/logout', {
+      await fetch('http://localhost:3001/api/logout', {
         method: 'POST',
         credentials: 'include',
       });
