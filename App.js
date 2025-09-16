@@ -1,61 +1,38 @@
-import React, { useEffect } from "react";
-import AppNavigation from "./src/AppNavigation";
-import { Provider } from "react-redux";
-import store from "./src/redux/store";
-import { AuthProvider } from "./src/Context/AuthContext";
-import "react-native-url-polyfill/auto";
-import { GoogleSignin } from "@react-native-google-signin/google-signin";
-import { Settings } from "react-native-fbsdk-next";
-import Toast from "react-native-toast-message";
+import React from "react";
+import { View, Text, StyleSheet, Platform } from "react-native";
 import { StatusBar } from "expo-status-bar";
-import { SafeAreaProvider } from "react-native-safe-area-context";
-import { GestureHandlerRootView } from "react-native-gesture-handler";
 
 const App = () => {
-  const configGoogleSignIn = () => {
-    GoogleSignin.configure({
-      scopes:["email"]
-    });
-  };
-  useEffect(() => {
-    configGoogleSignIn();
-    Settings.initializeSDK();
-  }, []);
   return (
-    <Provider store={store}>   
-      <AuthProvider>
-        <GestureHandlerRootView style={{ flex: 1 }}>
-          <StatusBar style="dark" />
-          <SafeAreaProvider>
-            <AppNavigation />
-            <Toast topOffset={20} />
-          </SafeAreaProvider>
-        </GestureHandlerRootView>
-      </AuthProvider>
-    </Provider>
+    <View style={styles.container}>
+      <Text style={styles.title}>MyFame Social App</Text>
+      <Text style={styles.subtitle}>
+        Running on {Platform.OS} - {Platform.OS === 'web' ? 'Web Version' : 'Mobile Version'}
+      </Text>
+      <StatusBar style="auto" />
+    </View>
   );
 };
 
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#fff',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 20,
+  },
+  title: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    marginBottom: 10,
+    color: '#333',
+  },
+  subtitle: {
+    fontSize: 16,
+    color: '#666',
+    textAlign: 'center',
+  },
+});
+
 export default App;
-
-
-
-
-// import react from 'react';
-// import { View, Button } from 'react-native';
-// import analytics from '@react-native-firebase/analytics';
-
-// export default function App() {
-//   return (
-//     <View>
-//       <Button
-//         title="Login"
-//         onPress = {async () =>
-//           await analytics().logEvent('login', {
-//             method: 'email'
-//           })
-//         }
-//       />
-//     </View>
-//   );
-// }

@@ -42,48 +42,6 @@
         "projectId": "24d175a8-0f3b-42ff-83e6-9ae823166291"
       }
     },
-    "plugins": [
-      [
-        "expo-camera",
-        {
-          "cameraPermission": "Allow $(PRODUCT_NAME) to access your camera",
-          "microphonePermission": "Allow $(PRODUCT_NAME) to access your microphone",
-          "recordAudioAndroid": true
-        }
-      ],
-    [
-        "react-native-vision-camera",
-        {
-          "cameraPermissionText": "$(PRODUCT_NAME) needs access to your Camera to record to video to prepare a reel .",
-          "enableMicrophonePermission": true,
-          "microphonePermissionText": "$(PRODUCT_NAME) needs access to your Microphone to record the sound in a video."
-        }
-      ],
-      [
-        "expo-image-picker",
-        {
-          "photosPermission": "The app accesses your photos to let you share them with your friends."
-        }
-      ],
-      [
-        "@react-native-google-signin/google-signin"
-      ],
-     [ "react-native-fbsdk-next",{
-      "displayName" : "navdraw2Screen",
-      "appID" : "500376352395777",
-      "clientToken" : "db884e1cb68979d4e1783ef3cee4ecec",
-      "scheme" : "fb500376352395777"
-     }],
-     "@react-native-firebase/app",
-     "@react-native-firebase/crashlytics",
-     [
-      "expo-build-properties",
-      {
-        "ios": {
-          "useFrameworks": "static"
-        }
-      }
-    ]
-    ]
+    "plugins": []
   }
 }
