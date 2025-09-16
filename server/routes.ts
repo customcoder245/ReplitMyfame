@@ -16,6 +16,53 @@ export function registerRoutes(app: Express): Server {
   // Enable JSON parsing
   app.use(express.json());
 
+  // User session endpoints
+  // Get current user session (expected by frontend)
+  app.get("/api/user", async (req, res) => {
+    try {
+      if (req.isAuthenticated() && req.user) {
+        const user = req.user!;
+        const userData = {
+          id: user.id,
+          username: user.username,
+          email: user.email,
+          isAdmin: user.isAdmin,
+          isTrusted: user.isTrusted,
+          createdAt: user.createdAt
+        };
+        res.json(userData);
+      } else {
+        res.status(401).json({ error: "Not authenticated" });
+      }
+    } catch (error) {
+      console.error("User session check error:", error);
+      res.status(500).json({ error: "Failed to check user session" });
+    }
+  });
+
+  // Logout endpoint (expected by frontend)
+  app.post("/api/logout", async (req, res) => {
+    try {
+      req.logout((err) => {
+        if (err) {
+          console.error("Logout error:", err);
+          return res.status(500).json({ error: "Failed to logout" });
+        }
+        req.session.destroy((err) => {
+          if (err) {
+            console.error("Session destroy error:", err);
+            return res.status(500).json({ error: "Failed to destroy session" });
+          }
+          res.clearCookie('connect.sid');
+          res.json({ message: "Logged out successfully" });
+        });
+      });
+    } catch (error) {
+      console.error("Logout error:", error);
+      res.status(500).json({ error: "Failed to logout" });
+    }
+  });
+
   // Categories endpoints
   app.get("/api/categories", async (req, res) => {
     try {
@@ -227,6 +274,30 @@ export function registerRoutes(app: Express): Server {
     } catch (error) {
       console.error("Error updating ad status:", error);
       res.status(500).json({ error: "Failed to update ad status" });
+    }
+  });
+
+  // Approve ad (admin only) - convenience endpoint for AdminDashboard
+  app.post("/api/admin/ads/:id/approve", isAuthenticated, isAdmin, async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      await storage.updateAdStatus(id, "approved");
+      res.json({ message: "Ad approved successfully" });
+    } catch (error) {
+      console.error("Error approving ad:", error);
+      res.status(500).json({ error: "Failed to approve ad" });
+    }
+  });
+
+  // Reject ad (admin only) - convenience endpoint for AdminDashboard
+  app.post("/api/admin/ads/:id/reject", isAuthenticated, isAdmin, async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      await storage.updateAdStatus(id, "rejected");
+      res.json({ message: "Ad rejected successfully" });
+    } catch (error) {
+      console.error("Error rejecting ad:", error);
+      res.status(500).json({ error: "Failed to reject ad" });
     }
   });
 

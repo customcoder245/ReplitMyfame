@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import AdsList from '../../components/ads/AdsList';
 import AdCreationForm from '../../components/ads/AdCreationForm';
+import AdminDashboard from '../../components/admin/AdminDashboard';
 
 interface User {
   id: number;
@@ -24,7 +25,7 @@ interface AdsMainScreenProps {
   onLogout: () => void;
 }
 
-type TabType = 'browse' | 'my-ads' | 'create';
+type TabType = 'browse' | 'my-ads' | 'create' | 'admin';
 
 const AdsMainScreen: React.FC<AdsMainScreenProps> = ({ user, onLogout }) => {
   const [activeTab, setActiveTab] = useState<TabType>('browse');
@@ -104,6 +105,18 @@ const AdsMainScreen: React.FC<AdsMainScreenProps> = ({ user, onLogout }) => {
             </Text>
           </View>
         );
+      case 'admin':
+        if (!user?.isAdmin) {
+          return (
+            <View style={styles.authRequiredContainer}>
+              <Text style={styles.authRequiredTitle}>Admin Access Required</Text>
+              <Text style={styles.authRequiredMessage}>
+                Only administrators can access this section
+              </Text>
+            </View>
+          );
+        }
+        return <AdminDashboard />;
       default:
         return null;
     }
@@ -133,6 +146,7 @@ const AdsMainScreen: React.FC<AdsMainScreenProps> = ({ user, onLogout }) => {
         {renderTabButton('browse', 'Browse Ads')}
         {renderTabButton('my-ads', 'My Ads', true)}
         {renderTabButton('create', 'Create Ad', true)}
+        {user?.isAdmin && renderTabButton('admin', 'Admin', true)}
       </View>
 
       {/* Content */}
