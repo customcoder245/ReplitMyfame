@@ -26,4 +26,21 @@ const { getDefaultConfig } = require('expo/metro-config');
 /** @type {import('expo/metro-config').MetroConfig} */
 const config = getDefaultConfig(__dirname);
 
+// Reduce file watching to avoid ENOSPC errors
+config.watchFolders = [];
+config.resolver = {
+  ...config.resolver,
+  blockList: [
+    /android\/.*/,
+    /ios\/.*/,
+    /\.cache\/.*/,
+    /\.git\/.*/,
+    /\.expo\/.*/,
+    /node_modules\/react-native\/sdks\/.*/,
+  ],
+};
+
+// Reduce maximum workers to save memory and file handles
+config.maxWorkers = 2;
+
 module.exports = config;
