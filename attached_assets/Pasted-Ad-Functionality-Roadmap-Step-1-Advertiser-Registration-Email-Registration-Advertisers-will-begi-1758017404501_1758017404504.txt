@@ -1,0 +1,73 @@
+Ad Functionality Roadmap
+Step 1: Advertiser Registration
+Email Registration: Advertisers will begin by registering with their email addresses. This step ensures that only verified users can post ads on the platform.
+
+
+Profile Dashboard: Once registered and logged in, advertisers will be directed to their personalized profile dashboard. This dashboard will serve as the control center for all their activities, including posting ads, managing existing ads, and tracking ad performance.
+
+
+
+Step 2: Ad Creation
+Post Ad Button: A prominent “Post Ad” button will be displayed on the screen, making it easy for advertisers to initiate the ad creation process.
+
+
+Ad Creation Form: Advertisers will be prompted to fill out several fields to create their ad:
+
+
+Title: The title should be a brief, clear summary of the item or service being offered (e.g., “Brand New Laptop for Sale”).
+
+
+Description: A more detailed description of the product or service, highlighting features, benefits, or any key selling points.
+
+
+Category: Advertisers will select the appropriate category for their ad (e.g., Electronics, Furniture, Real Estate, etc.). This helps organize the marketplace and makes it easier for users to search for specific types of ads.
+
+
+Price: The price of the product or service being advertised will be entered in this section, which is essential for potential buyers.
+
+
+Contact Information: Advertisers will provide their contact details (such as email or phone number) to allow potential buyers to reach out directly.
+
+
+Media Upload: Advertisers will have the option to upload images or videos to visually showcase the item or service. The media will be displayed alongside the ad to attract more attention.
+
+
+
+Step 3: Backend Handling
+Ad Submission: After the advertiser submits the ad, the data will be sent securely to the backend system.
+
+
+Data Storage: The ad’s information will be stored in the database, marked with a “pending” status. This ensures the ad is stored and can be tracked through the approval process.
+
+
+Ad Review and Status: Each ad will initially have a status of “pending,” which means it is awaiting approval from either the system or the admin.
+
+
+
+Step 4: Ad Approval Process
+Automatic Approval (for trusted users): If the advertiser is trusted (e.g., repeat users with good standing or verified accounts), their ads will go live immediately upon submission without the need for additional review.
+
+
+Admin Moderation (for new or unverified users): Ads from new or untrusted users will undergo manual review by an admin. Admins will have access to a dashboard where they can view submitted ads, approve or reject them, and provide feedback if necessary. Once approved, the ad status will change to “approved,” and it will go live.
+
+
+
+Step 5: Displaying Ads
+Ad Visibility: After approval, the ad will be displayed in the appropriate section of the platform, categorized for easy browsing by potential buyers. Ads will appear on various screens within the app, such as the homepage, category pages, or search results.
+
+
+Ad Listing Features: Ads will be shown with their title, description, price, and uploaded media. Users can click on ads to view more detailed information.
+
+
+Ad Expiry: Ads will automatically expire after a set time period (e.g., 30 days), after which they will no longer be visible. Advertisers can choose to renew or delete expired ads.
+
+
+
+Step 6: Advertiser Dashboard
+Manage Active Ads: Advertisers can view all their currently live ads in one place on the dashboard. They will be able to edit, update, or remove any active ads at any time.
+
+
+Expired Ads Section: The dashboard will also show all expired ads. Advertisers will have the option to renew or delete expired ads. This section will provide a historical record of all past ads that were posted.
+
+
+Ad Performance Insights: In the future, we can also integrate performance tracking tools, allowing advertisers to see how many people have viewed their ad, how many clicks it has received, and other engagement metrics.
