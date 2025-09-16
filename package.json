@@ -6,7 +6,7 @@
     "start": "expo start",
     "android": "expo run:android",
     "ios": "expo run:ios",
-    "web": "expo start --web"
+    "web": "expo start --web --port 5000 --host 0.0.0.0"
   },
   "dependencies": {
     "@audius/sdk": "^7.1.1",
@@ -51,12 +51,12 @@
     "expo-video-thumbnails": "~8.0.0",
     "firebase": "^10.12.1",
     "formik": "^2.4.6",
-    "hermes-engine": "^0.11.0",
     "json-server": "^1.0.0-alpha.23",
     "lodash.filter": "^4.6.0",
     "mime": "^4.0.4",
-    "myfirstproject-copy": "file:..",
-    "react": "^18.2.0",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "react-native-web": "~0.19.12",
     "react-native": "^0.74.5",
     "react-native-blob-util": "^0.19.11",
     "react-native-confirmation-code-field": "^7.4.0",
