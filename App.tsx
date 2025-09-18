@@ -1,9 +1,16 @@
-import React, { useState, useEffect } from 'react';
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, View, ActivityIndicator } from 'react-native';
-import AuthScreen from './screens/AuthScreen';
-import AdsMainScreen from './screens/ads/AdsMainScreen';
-import { User } from './types/user';
+import React, { useEffect, useState } from "react";
+import AppNavigation from "./src/AppNavigation";
+import { Provider } from "react-redux";
+import store from "./src/redux/store";
+import { AuthProvider } from "./src/Context/AuthContext";
+import "react-native-url-polyfill/auto";
+import { GoogleSignin } from "@react-native-google-signin/google-signin";
+import { Settings } from "react-native-fbsdk-next";
+import Toast from "react-native-toast-message";
+import { StatusBar } from "expo-status-bar";
+import { SafeAreaProvider } from "react-native-safe-area-context";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
+import { ActivityIndicator, StyleSheet, View } from "react-native";
 
 export default function App() {
   const [user, setUser] = useState<User | null>(null);
@@ -58,14 +65,17 @@ export default function App() {
   }
 
   return (
-    <View style={styles.container}>
-      <StatusBar style="auto" />
-      {user ? (
-        <AdsMainScreen user={user} onLogout={handleLogout} />
-      ) : (
-        <AuthScreen onLoginSuccess={handleLoginSuccess} />
-      )}
-    </View>
+    <Provider store={store}>   
+      <AuthProvider>
+        <GestureHandlerRootView style={{ flex: 1 }}>
+          <StatusBar style="dark" />
+          <SafeAreaProvider>
+            <AppNavigation />
+            <Toast topOffset={20} />
+          </SafeAreaProvider>
+        </GestureHandlerRootView>
+      </AuthProvider>
+    </Provider>
   );
 }
 

@@ -8,9 +8,9 @@ import {
   SafeAreaView,
   Modal,
 } from 'react-native';
-import AdsList from '../../components/ads/AdsList';
-import AdCreationForm from '../../components/ads/AdCreationForm';
-import AdminDashboard from '../../components/admin/AdminDashboard';
+import AdsList from '../../Components/ads/AdsList';
+import AdCreationForm from '../../Components/ads/AdCreationForm';
+import AdminDashboard from '../../Components/admin/AdminDashboard';
 
 interface User {
   id: number;

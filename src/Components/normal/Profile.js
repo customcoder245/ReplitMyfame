@@ -66,6 +66,11 @@ const Profile = ({ navigation }) => {
     }
   };
 
+    useEffect(() => {
+    console.log("📱 LognIn screen opened");
+    console.log("Current user:");
+  }, []);
+
 
   
   return (

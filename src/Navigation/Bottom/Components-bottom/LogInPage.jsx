@@ -65,6 +65,11 @@ export default function LogInPage(props) {
     }, [userId])
   );
 
+    useEffect(() => {
+    console.log("✅ LognIn screen has opened");
+  }, []); // empty dependency array = runs only once when screen mounts
+
+  
   const HandleGoogleLogin = async () => {
     setLoading(true); // Start loading
     try {
